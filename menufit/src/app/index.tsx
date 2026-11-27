@@ -1,8 +1,10 @@
 
 import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useState } from 'react';
 
 export default function HomeScreen() {
+  const [contador, setContador] = useState(0);
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
@@ -21,12 +23,17 @@ export default function HomeScreen() {
 
         <Pressable
           style={styles.button}
-          onPress={() => Alert.alert('Meu Cardápio', 'Vamos cadastrar sua primeira refeição!')}
+            onPress={() => setContador(contador + 1)}
         >
-          <Text style={styles.buttonText}>
-            Cadastrar cardápio
-          </Text>
+        
+        <Text style={styles.buttonText}>
+            Adicionar refeição
+        </Text>
         </Pressable>
+        
+        <Text style={{ marginTop: 15 }}>
+          Refeições adicionadas: {contador}
+        </Text>
       </View>
     </SafeAreaView>
   );
